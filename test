@@ -1,0 +1,58 @@
+#include <stdio.h>
+#include <limits.h>
+#include "ft_printf.h"
+
+int main(void)
+{
+    int ret1;
+    int ret2;
+    int value = 42;
+    int *ptr = &value;
+
+    printf("========== CHAR ==========\n");
+    ret1 = printf("printf    : %c %c %c\n", 'A', 'z', 42);
+    ret2 = ft_printf("ft_printf : %c %c %c\n", 'A', 'z', 42);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== STRING ==========\n");
+    ret1 = printf("printf    : %s %s\n", "Hello", "");
+    ret2 = ft_printf("ft_printf : %s %s\n", "Hello", "");
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== POINTER ==========\n");
+    ret1 = printf("printf    : %p %p %p\n", NULL, &value, ptr);
+    ret2 = ft_printf("ft_printf : %p %p %p\n", NULL, &value, ptr);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== DECIMAL ==========\n");
+    ret1 = printf("printf    : %d %d %d %d\n", 0, 42, -42, INT_MIN);
+    ret2 = ft_printf("ft_printf : %d %d %d %d\n", 0, 42, -42, INT_MIN);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== INTEGER ==========\n");
+    ret1 = printf("printf    : %i %i %i %i\n", 0, 42, -42, INT_MAX);
+    ret2 = ft_printf("ft_printf : %i %i %i %i\n", 0, 42, -42, INT_MAX);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== UNSIGNED ==========\n");
+    ret1 = printf("printf    : %u %u %u\n", 0u, 42u, UINT_MAX);
+    ret2 = ft_printf("ft_printf : %u %u %u\n", 0u, 42u, UINT_MAX);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== HEX LOWER ==========\n");
+    ret1 = printf("printf    : %x %x %x\n", 0, 42, UINT_MAX);
+    ret2 = ft_printf("ft_printf : %x %x %x\n", 0, 42, UINT_MAX);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== HEX UPPER ==========\n");
+    ret1 = printf("printf    : %X %X %X\n", 0, 42, UINT_MAX);
+    ret2 = ft_printf("ft_printf : %X %X %X\n", 0, 42, UINT_MAX);
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    printf("========== PERCENT ==========\n");
+    ret1 = printf("printf    : %% %% %%\n");
+    ret2 = ft_printf("ft_printf : %% %% %%\n");
+    printf("Retours : printf = %d | ft_printf = %d\n\n", ret1, ret2);
+
+    return (0);
+}
